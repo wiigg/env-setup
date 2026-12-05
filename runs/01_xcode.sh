@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if ! xcode-select -p &>/dev/null; then
+if ! pkgutil --pkg-info com.apple.pkg.CLTools_Executables >/dev/null 2>&1; then
     xcode-select --install
     echo "Waiting for Xcode CLT to finish..."
-    until xcode-select -p &>/dev/null; do
+    until pkgutil --pkg-info com.apple.pkg.CLTools_Executables >/dev/null 2>&1; do
         sleep 10
     done
 else
-    echo "Xcode is already installed."
+    echo "Xcode Command Line Tools are already installed."
 fi

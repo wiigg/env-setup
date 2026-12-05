@@ -11,3 +11,11 @@ if [ ! -d "${HOME}/.oh-my-zsh" ]; then
 else
     echo "oh-my-zsh is already installed."
 fi
+
+plugins_dir="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins"
+mkdir -p "$plugins_dir"
+for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+    if [ ! -d "$plugins_dir/$plugin" ]; then
+        git clone "https://github.com/zsh-users/$plugin.git" "$plugins_dir/$plugin"
+    fi
+done

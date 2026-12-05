@@ -5,6 +5,13 @@ set -euo pipefail
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$script_dir"
 
+# Each stage runs in its own process. Make the prefix visible before brew is installed.
+if [ "$(uname -m)" != arm64 ]; then
+    echo "Run this Apple Silicon setup in a native arm64 terminal." >&2
+    exit 1
+fi
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+
 filter=""
 dry_run=false
 
