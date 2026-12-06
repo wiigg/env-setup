@@ -1,5 +1,3 @@
-tap "dart-lang/dart", trusted: { formulae: ["dart", "dart-beta"] }
-tap "sass/sass"
 brew "dockutil"
 brew "fd"
 brew "flyctl"

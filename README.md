@@ -33,7 +33,7 @@ The dotfiles stage uses the copy at `~/.dotfiles`, including local edits. When t
 | `02_zsh.sh` | Sets Zsh as the login shell and installs Oh My Zsh, autosuggestions, and syntax highlighting. |
 | `03_homebrew.sh` and `04_brewfile.sh` | Install Homebrew and missing entries from the workstation Brewfile. |
 | `04_desktop_apps.sh` | Installs the remaining desktop apps, FiraCode Nerd Font, and full Xcode. Selects Xcode for developer tools and completes first launch. |
-| `05_dotfiles.sh` | Links Git, Zsh, Neovim, mise, Ghostty, and Rex settings. Installs Node LTS, Go, Hugo, pnpm, and uv-managed Python 3.13. |
+| `05_dotfiles.sh` | Links Git, Zsh, Neovim, mise, Ghostty, and Rex settings. Installs Node LTS, Go, Hugo, pnpm, Dart Sass, and Playwright CLI through mise, plus Python 3.13 through uv. |
 | `06_system_config.sh` | Restores Finder and screenshot settings, creates `~/Documents/Screenshots`, and applies the ten pinned apps and 46-point icon size to the right-hand Dock. |
 
 The desktop stage checks for existing app bundles before installing. On a fresh Mac it uses Homebrew casks for apps such as ChatGPT and Firefox Developer Edition, and verifies the vendor signature for Redact. The `mas` CLI is installed on demand to restore Xcode, Notability, and Unzip through the App Store. Xcode may ask you to accept its license. The Brewfile and mise config express package names and release channels, so new installs can receive newer versions.
